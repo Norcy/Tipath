@@ -18,13 +18,17 @@ summary: Tailscale 使用技巧合集。
 
 ### 解法
 
-1. Mac 打开 Tailscale，进入 **Settings**，勾选 **Use Tailscale Subnets**。
+**给家里的 Mac 配置 Tailscale 子网路由**，完整操作参考 [Tailscale 官方教程（macOS）](https://tailscale.com/docs/features/subnet-routers/how-to/setup?tab=macos)。
 
-2. 打开 Tailscale 管理后台 **Accounts → Admin Console → Machines**，找到对应的 Mac，点击 **Edit route settings**，勾选需要批准的子网路由并保存。
+关键步骤：
 
-3. App（比如 Paseo）填写 Mac 的家庭局域网 IP，例如 `192.168.31.161`。
+1. 在家里的 Mac 上通过命令行通告家庭局域网网段，例如 `sudo tailscale set --advertise-routes=192.168.31.0/24`，实际网段按自己的网络修改。
+2. 进入 Tailscale 管理后台 **Machines → Edit route settings**，批准对应子网路由。
+3. 需要使用该路由的 Mac 在 Tailscale 设置中开启 **Use Tailscale Subnets**。
 
-## 效果
+最后，App（比如 Paseo）填写 Mac 的家庭局域网 IP，例如 `192.168.31.161`。
+
+### 效果
 
 配置完成后，无论在家还是外出，App 都可以使用同一个地址连接家里的设备：在家通过局域网直连，外出通过 Tailscale 子网路由访问。
 
